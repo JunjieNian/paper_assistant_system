@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: arxiv-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - arxiv-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: arxiv-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    networks:
+      - arxiv-network
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-http://localhost:8753}
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: arxiv-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - arxiv-network
+    restart: unless-stopped
+
+networks:
+  arxiv-network:
+    driver: bridge
+
+volumes:
+  redis-data:

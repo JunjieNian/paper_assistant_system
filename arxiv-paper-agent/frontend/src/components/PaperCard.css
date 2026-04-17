@@ -1,0 +1,103 @@
+/* src/components/PaperCard.css */
+.paper-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.paper-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rank {
+  flex-shrink: 0;
+  width: 34px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--accent-700);
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, var(--border));
+  border-radius: 8px;
+}
+
+.paper-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.paper-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.paper-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.paper-summary {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.paper-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score-val {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: right;
+}
+
+.progress-bar.architecture {
+  background: linear-gradient(90deg, #60a5fa, #3b82f6);
+}
+
+.progress-bar.alignment {
+  background: linear-gradient(90deg, #34d399, #10b981);
+}
+
+.progress-bar.reasoning {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.progress-bar.engineering {
+  background: linear-gradient(90deg, #a78bfa, #8b5cf6);
+}
+
+.paper-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+}

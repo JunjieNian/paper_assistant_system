@@ -1,0 +1,601 @@
+.favorites-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.favorites-header {
+  margin-bottom: 2rem;
+}
+
+.favorites-header h2 {
+  color: var(--text);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Loading和Error状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-box {
+  background: #fee;
+  color: #c33;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #c33;
+  text-align: center;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--surface);
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.empty-state h3 {
+  color: var(--text);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* 论文网格布局 */
+.papers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* 论文卡片样式 */
+.paper-card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.paper-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+}
+
+.paper-rank {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.paper-content {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.paper-info {
+  flex: 1;
+}
+
+.paper-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+  margin: 0;
+  padding-right: 3rem;
+  transition: color 0.2s ease;
+}
+
+.clickable-title:hover {
+  color: #667eea;
+  cursor: pointer;
+}
+
+.paper-authors {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+  font-style: italic;
+}
+
+.abstract-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.paper-abstract {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.expand-button {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: #667eea;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.expand-button:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.paper-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.paper-date,
+.paper-category {
+  background: var(--bg);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.paper-score {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.score-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.score-value {
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.paper-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-button {
+  background: #667eea;
+  color: white;
+}
+
+.detail-button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.remove-favorite-button {
+  background: #fee;
+  color: #c33;
+  border: 1px solid #c33;
+}
+
+.remove-favorite-button:hover {
+  background: #c33;
+  color: white;
+}
+
+.action-button[href] {
+  background: var(--bg);
+  color: #667eea;
+  border: 1px solid #667eea;
+}
+
+.action-button[href]:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* 雷达图 */
+.paper-radar {
+  flex-shrink: 0;
+  width: 200px;
+  display: flex;
+  align-items: center;
+}
+
+.radar-chart-container {
+  width: 200px;
+  height: 200px;
+}
+
+/* 模态窗口 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  padding: 2rem;
+  border-bottom: 1px solid var(--border, #e1e8ed);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text);
+  line-height: 1.4;
+  padding-right: 1rem;
+}
+
+.modal-close {
+  background: var(--bg);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background: #667eea;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.modal-authors,
+.modal-meta {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.detail-section {
+  margin-bottom: 2rem;
+}
+
+.detail-section h4 {
+  color: #667eea;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.abstract-box {
+  background: var(--bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.analysis-content {
+  background: var(--bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  line-height: 1.8;
+}
+
+.markdown-body h2 {
+  color: #667eea;
+  font-size: 1.3rem;
+  margin: 1.5rem 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #667eea;
+}
+
+.markdown-body h3 {
+  color: #667eea;
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.markdown-body p {
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.markdown-body ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.markdown-body li {
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.markdown-body code {
+  background: rgba(102, 126, 234, 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #667eea;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.markdown-body pre {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+  color: var(--text);
+}
+
+/* 模态窗口中的雷达图 */
+.modal-radar-container {
+  max-width: 400px;
+  margin: 0 auto 2rem;
+}
+
+.scores-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.score-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.score-detail-label {
+  min-width: 120px;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.score-detail-bar {
+  flex: 1;
+  height: 24px;
+  background: var(--bg);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.score-detail-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  transition: width 0.3s ease;
+}
+
+.score-detail-value {
+  min-width: 50px;
+  text-align: right;
+  font-weight: 700;
+  color: #667eea;
+  font-size: 1rem;
+}
+
+.modal-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border, #e1e8ed);
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.modal-button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.remove-button {
+  background: var(--surface);
+  color: #c33;
+  border: 2px solid #c33;
+}
+
+.remove-button:hover {
+  background: #c33;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .papers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .paper-content {
+    flex-direction: column;
+  }
+
+  .paper-radar {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .radar-chart-container {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .favorites-container {
+    padding: 1rem;
+  }
+
+  .modal-overlay {
+    padding: 1rem;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1.5rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .paper-title {
+    font-size: 1.1rem;
+  }
+
+  .paper-rank {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .paper-actions {
+    flex-direction: column;
+  }
+
+  .action-button {
+    width: 100%;
+  }
+}

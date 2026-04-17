@@ -1,0 +1,152 @@
+.pdf-viewer-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #525659;
+}
+
+.pdf-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #323639;
+  border-bottom: 1px solid #464a4d;
+}
+
+.pdf-controls button {
+  padding: 4px 12px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pdf-controls button:hover {
+  background: #357abd;
+}
+
+.pdf-controls span {
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+.pdf-controls .page-info {
+  margin-left: auto;
+}
+
+.pdf-canvas-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.pdf-page {
+  position: relative !important; /* 必须是relative，作为文本层的定位参考 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: white;
+  margin-bottom: 20px;
+}
+
+.pdf-page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  position: relative !important;
+  z-index: 1 !important; /* Canvas在底层 */
+  pointer-events: none !important; /* Canvas不接收鼠标事件 */
+}
+
+.pdf-highlight {
+  position: absolute;
+  background-color: rgba(255, 230, 100, 0.4);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pdf-viewer-loading,
+.pdf-viewer-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #e0e0e0;
+}
+
+.pdf-viewer-loading .spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #4a90e2;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.pdf-viewer-error {
+  color: #ff6b6b;
+}
+
+/* PDF文本层额外样式 - 覆盖PDF.js默认样式 */
+.pdf-page .textLayer {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  line-height: 1 !important;
+  z-index: 5 !important; /* 确保在最上层 */
+  pointer-events: auto !important; /* 确保可以接收鼠标事件 */
+  user-select: text !important; /* 允许选择文本 */
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  cursor: text !important; /* 鼠标光标为文本选择形状 */
+}
+
+.pdf-page .textLayer > span {
+  color: transparent !important;
+  position: absolute !important;
+  white-space: pre !important;
+  cursor: text !important; /* 文本span的光标 */
+  transform-origin: 0% 0% !important;
+  pointer-events: auto !important; /* 文本span也要接收事件 */
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* 选中文本时的样式 - 加深背景色使其更明显 */
+.pdf-page .textLayer ::selection {
+  background: rgba(0, 123, 255, 0.6) !important;
+}
+
+.pdf-page .textLayer ::-moz-selection {
+  background: rgba(0, 123, 255, 0.6) !important;
+}
+
+/* Canvas 层要在下面，不阻止文本层 */
+.pdf-page canvas {
+  position: relative;
+  z-index: 1;
+}
+
+/* 高亮层的z-index要低于文本层，才不会阻止文本选择 */
+.pdf-highlight {
+  z-index: 4 !important; /* 低于文本层 */
+}

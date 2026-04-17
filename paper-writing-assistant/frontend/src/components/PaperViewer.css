@@ -1,0 +1,551 @@
+.paper-viewer {
+  background: var(--surface);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.viewer-header h2 {
+  color: var(--accent);
+  margin: 0;
+}
+
+.view-controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-view-pdf {
+  padding: 0.8rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-view-pdf:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+}
+
+.loading-container {
+  text-align: center;
+  padding: 4rem;
+  background: var(--surface);
+  border-radius: 15px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-container .spinner {
+  border: 4px solid rgba(102, 126, 234, 0.3);
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.loading-container p {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.viewer-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  height: 800px; /* 固定高度 */
+}
+
+.pdf-panel, .latex-panel {
+  height: 100%; /* 占满父容器高度 */
+  min-width: 0; /* 防止内容溢出 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 防止整体溢出 */
+}
+
+.latex-panel > h3,
+.pdf-panel > h3 {
+  flex-shrink: 0; /* 标题不缩小 */
+  margin-bottom: 0.5rem;
+}
+
+.latex-panel > div,
+.pdf-panel > div {
+  flex: 1; /* 内容区域自动填充剩余空间 */
+  min-height: 0; /* 允许缩小 */
+  overflow: auto; /* 添加滚动条 */
+}
+
+.latex-panel.full-width,
+.pdf-panel.full-width {
+  grid-column: 1 / -1;
+}
+
+.pdf-panel h3, .latex-panel h3 {
+  color: var(--text);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.pdf-container {
+  width: 100%;
+  height: 800px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pdf-container iframe {
+  border: none;
+}
+
+.code-editor {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafbfc;
+  height: 800px;
+  overflow: auto;
+}
+
+:root[data-theme="dark"] .code-editor {
+  background: #1e1e1e;
+}
+
+.latex-code {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  overflow-y: visible;
+  width: 100%;
+}
+
+.latex-code code {
+  display: block;
+  padding: 1.5rem;
+  color: #24292f;
+  background: transparent !important;
+  white-space: pre;
+  word-wrap: normal;
+  overflow-wrap: normal;
+  min-width: 100%;
+  width: max-content;
+}
+
+:root[data-theme="dark"] .latex-code code {
+  color: #e6edf3;
+}
+
+/* 滚动条样式 */
+.code-editor::-webkit-scrollbar,
+.latex-code::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.code-editor::-webkit-scrollbar-track,
+.latex-code::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.code-editor::-webkit-scrollbar-thumb,
+.latex-code::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 4px;
+}
+
+.code-editor::-webkit-scrollbar-thumb:hover,
+.latex-code::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+:root[data-theme="dark"] .code-editor::-webkit-scrollbar-track,
+:root[data-theme="dark"] .latex-code::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+:root[data-theme="dark"] .code-editor::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .latex-code::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+:root[data-theme="dark"] .code-editor::-webkit-scrollbar-thumb:hover,
+:root[data-theme="dark"] .latex-code::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* Prism语法高亮覆盖样式 */
+.latex-code code[class*="language-"],
+.latex-code pre[class*="language-"] {
+  color: #24292f;
+  background: transparent;
+  font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  tab-size: 4;
+}
+
+:root[data-theme="dark"] .latex-code code[class*="language-"],
+:root[data-theme="dark"] .latex-code pre[class*="language-"] {
+  color: #e6edf3;
+}
+
+/* Prism token样式 */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--muted);
+}
+
+.token.punctuation {
+  color: #24292f;
+}
+
+:root[data-theme="dark"] .token.punctuation {
+  color: #e6edf3;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol {
+  color: #f08d49;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin {
+  color: #7ec699;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.token.variable {
+  color: #67cdcc;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+  color: #f8c555;
+}
+
+.token.keyword {
+  color: #cc99cd;
+}
+
+.token.regex,
+.token.important {
+  color: #e90;
+}
+
+.latex-code.highlighted {
+  background-color: #fff3cd;
+  border-left: 4px solid #ff9800;
+}
+
+/* Monaco Editor 高亮装饰样式 - SyncTeX 反向跳转 */
+.lineHighlight {
+  background-color: rgba(255, 230, 100, 0.3) !important;
+}
+
+.lineHighlightDecoration {
+  background: rgba(255, 165, 0, 0.8);
+  width: 4px !important;
+  margin-left: 3px;
+}
+
+.weakness-actions {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.weakness-actions h4 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.weakness-actions .hint {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.weakness-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.weakness-btn {
+  padding: 0.8rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.weakness-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.weakness-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+.weakness-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-glm {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.spinner-small {
+  border: 3px solid rgba(102, 126, 234, 0.3);
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.glm-suggestion-box {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.glm-suggestion-box h5 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.suggestion-content {
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.suggestion-content p {
+  margin: 0.8rem 0;
+}
+
+.suggestion-content h1,
+.suggestion-content h2,
+.suggestion-content h3,
+.suggestion-content h4 {
+  color: var(--accent);
+  margin: 1rem 0 0.5rem 0;
+}
+
+.suggestion-content code {
+  background: var(--bg);
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.suggestion-content pre {
+  background: var(--bg);
+  padding: 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  border-left: 4px solid var(--accent);
+}
+
+.suggestion-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.suggestion-content ul,
+.suggestion-content ol {
+  margin: 0.5rem 0;
+  padding-left: 2rem;
+}
+
+.suggestion-content li {
+  margin: 0.3rem 0;
+}
+
+.suggestion-content blockquote {
+  border-left: 4px solid #667eea;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.suggestion-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.suggestion-content th,
+.suggestion-content td {
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.suggestion-content th {
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.analysis-summary {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.analysis-summary h4 {
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.score-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.score-value {
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* 数学公式样式 */
+.math-block {
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.suggestion-content .katex {
+  font-size: 1.1em;
+}
+
+.suggestion-content .katex-display {
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* 改进的数学公式容器 */
+.suggestion-content .math-inline {
+  display: inline-block;
+  margin: 0 0.2em;
+}
+
+.suggestion-content .math-block {
+  display: block;
+  margin: 1em 0;
+  text-align: center;
+}
+
+/* 代码块样式改进 */
+.suggestion-content pre {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.suggestion-content code {
+  background: var(--bg);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+@media (max-width: 1024px) {
+  .viewer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-panel {
+    order: -1;
+  }
+}

@@ -1,0 +1,297 @@
+/* src/styles/polish.css
+   美化：半透明玻璃卡片 + 氛围背景 + 加载完成动画（简约大气）
+   可直接引入并覆盖 theme.css 的部分变量，零侵入对齐现有组件
+*/
+
+/* ========= 1) 基础令牌（覆盖） ========= */
+:root {
+  /* 让所有使用 var(--surface) 的区域变成半透明玻璃质感 */
+  --surface: rgba(255, 255, 255, 0.64);
+  /* 边框更细腻一些 */
+  --border: rgba(15, 23, 42, 0.12);
+}
+
+/* 暗色模式的玻璃质感强度稍高一点 */
+[data-theme="dark"] {
+  --surface: rgba(17, 25, 40, 0.50);
+  --border: rgba(148, 163, 184, 0.14);
+}
+
+/* ========= 2) 氛围化背景（渐变 + 低调网格） ========= */
+body {
+  position: relative;
+  background: transparent; /* 背景交由 ::before/::after 层实现 */
+  overflow-x: hidden;
+}
+
+/* 色块光晕层：几束柔和的色彩光晕 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10% -10% -10% -10%;
+  z-index: -2;
+  pointer-events: none;
+  /* 三个氛围光源：以品牌色为主，辅以品红与青绿色点缀 */
+  background:
+    radial-gradient(900px 600px at 8% -10%, rgba(59, 130, 246, 0.20), transparent 60%),
+    radial-gradient(700px 480px at 92% 0%, rgba(236, 72, 153, 0.16), transparent 60%),
+    radial-gradient(680px 420px at 50% 110%, rgba(20, 184, 166, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.90), rgba(255,255,255,0.70));
+}
+
+/* 暗色下略微收敛亮度 */
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(900px 600px at 8% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
+    radial-gradient(700px 480px at 92% 0%, rgba(236, 72, 153, 0.14), transparent 60%),
+    radial-gradient(680px 420px at 50% 110%, rgba(20, 184, 166, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(2,6,23,0.85), rgba(2,6,23,0.75));
+}
+
+/* 低对比网格纹理层：易懂、低打扰 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* 使用两层重复线性渐变形成 24px 网格 */
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px;
+  background-position: -1px -1px, -1px -1px;
+  mask-image: radial-gradient(80% 80% at 50% 20%, black, transparent 120%);
+  -webkit-mask-image: radial-gradient(80% 80% at 50% 20%, black, transparent 120%);
+}
+
+[data-theme="dark"] body::after {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* ========= 3) 玻璃卡片（常见卡片/面板/弹窗统一质感） ========= */
+:where(.card,
+       .header,
+       .upload-card,
+       .reference-header,
+       .modal-content,
+       .info-modal,
+       .ai-drawer,
+       .auth-box,
+       .scores-detail-card,
+       .results-header,
+       .free-writing-container,
+       .selector-container,
+       .feature-item,
+       .favorite-card,
+       .stats-section,
+       .suggestions-section,
+       .paper-card,
+       .viewer-card,
+       .editor-card,
+       .action-card) {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.10);
+}
+
+/* 小型控件（Chip / 下拉等）也用更轻的玻璃边框 */
+:where(.topic-chip, .time-selector-dropdown, .selected-chip, .custom-topic-input) {
+  background: color-mix(in oklab, var(--surface) 85%, transparent) !important;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ========= 4) 加载完成的动画（页面淡入 + 卡片上浮） ========= */
+/* 页面层 */
+html:not(.reduce-motion) body {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 600ms cubic-bezier(.2,.7,.2,1),
+    transform 600ms cubic-bezier(.2,.7,.2,1);
+}
+
+html:not(.reduce-motion) body.is-loaded {
+  opacity: 1;
+  transform: none;
+}
+
+/* 卡片层：自然的上浮进入，自动错峰 */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+html:not(.reduce-motion) body.is-loaded :where(.card,
+            .upload-card,
+            .reference-header,
+            .favorite-card,
+            .scores-detail-card,
+            .results-header,
+            .stats-section,
+            .suggestions-section,
+            .action-card) {
+  animation: cardIn 680ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* 利用 nth-child 简易错峰（常见网格/列表容器名都照顾到） */
+:where(.grid, .results-grid, .cards-grid, .list, .list-grid, .upload-section) > *:nth-child(1) { animation-delay: 40ms; }
+:where(.grid, .results-grid, .cards-grid, .list, .list-grid, .upload-section) > *:nth-child(2) { animation-delay: 80ms; }
+:where(.grid, .results-grid, .cards-grid, .list, .list-grid, .upload-section) > *:nth-child(3) { animation-delay: 120ms; }
+:where(.grid, .results-grid, .cards-grid, .list, .list-grid, .upload-section) > *:nth-child(4) { animation-delay: 160ms; }
+
+/* ========= 5) 减少动画偏好尊重 ========= */
+@media (prefers-reduced-motion: reduce) {
+  html.reduce-motion, html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========= 6) 可选：给某些区域禁用玻璃化 ========= */
+[data-no-glass] {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-theme="dark"] [data-no-glass] {
+  background: #0b1220 !important;
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* ========= 7) Hero Section 主卡片动画 ========= */
+
+/* 轻微的呼吸效果 - 柔和的缩放脉动 */
+@keyframes heroBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+  }
+  50% {
+    transform: scale(1.01);
+    box-shadow: 0 25px 70px rgba(102, 126, 234, 0.4);
+  }
+}
+
+/* 边框光晕流动效果 */
+@keyframes borderGlow {
+  0% {
+    box-shadow:
+      0 0 20px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(102, 126, 234, 0.2),
+      0 20px 60px rgba(102, 126, 234, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(255, 255, 255, 0.4),
+      0 0 60px rgba(118, 75, 162, 0.3),
+      0 25px 70px rgba(102, 126, 234, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 20px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(102, 126, 234, 0.2),
+      0 20px 60px rgba(102, 126, 234, 0.3);
+  }
+}
+
+/* 渐变背景动画 */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 标题文字闪烁光泽 */
+@keyframes textShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* 应用动画到Hero Section */
+html:not(.reduce-motion) .hero-section {
+  animation: heroBreath 4s ease-in-out infinite;
+  background-size: 200% 200%;
+  animation-name: heroBreath, gradientShift;
+  animation-duration: 4s, 8s;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* 悬停时增强效果 */
+html:not(.reduce-motion) .hero-section:hover {
+  animation: borderGlow 3s ease-in-out infinite;
+  transform: translateY(-5px) scale(1.01) !important;
+}
+
+/* Hero标题文字的闪烁效果 */
+html:not(.reduce-motion) .hero-title .gradient-text {
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    #f0f0f0 25%,
+    #fff 50%,
+    #e0e0ff 75%,
+    #fff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 3s linear infinite;
+}
+
+/* Hero按钮的脉动提示 */
+@keyframes buttonPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+}
+
+html:not(.reduce-motion) .hero-button.primary {
+  animation: buttonPulse 2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+html:not(.reduce-motion) .hero-button.primary:hover {
+  animation: none;
+}
+
+/* 为hero-section的伪元素添加动画光晕 */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.1);
+  }
+}
+
+html:not(.reduce-motion) .hero-section::before {
+  animation: glowPulse 3s ease-in-out infinite;
+}

@@ -1,0 +1,142 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs and Process IDs
+*.log
+logs/
+*.pid
+backend.pid
+frontend.pid
+arxiv-paper-agent/arxiv_agent.log
+arxiv-paper-agent/backend/*.log
+paper-writing-assistant/backend/*.log
+paper-writing-assistant/frontend/*.log
+paper-writing-assistant/service.log
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# User uploads and rendered files
+paper-writing-assistant/uploads/
+paper-writing-assistant/rendered/
+paper-writing-assistant/backend/uploads/
+paper-writing-assistant/backend/rendered/
+
+# Cache directories
+.cache/
+*.cache
+.pytest_cache/
+paper-writing-assistant/frontend/node_modules/.cache/
+arxiv-paper-agent/frontend/node_modules/.cache/
+
+# PDF Cache and ArXiv data
+arxiv-paper-agent/backend/cache/
+arxiv-paper-agent/backend/data/*.json
+arxiv-paper-agent/backend/data/*backup*
+
+# Compile cache
+paper-writing-assistant/backend/compile_cache/
+
+# Binary tools
+paper-writing-assistant/backend/bin/
+
+# Server-specific env files
+*.env.server
+*.env.local.template
+
+# Test samples
+paper-writing-assistant/backend/test_samples/
+
+# Runtime config
+paper-writing-assistant/backend/config/compilation.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+paper-assistant.db
+papers.db
+
+# Backup files (all formats)
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*_backup_*
+*backup*.tar.gz
+*.bak
+*.old
+
+# Temporary test and report MD files
+*TEST*.md
+*REPORT*.md
+*STATUS*.md
+*FIX*.md
+*SUMMARY*.md
+paper-writing-assistant/COMPILATION_SUCCESS_SUMMARY.md
+paper-writing-assistant/CURRENT_STATUS.md
+paper-writing-assistant/TROUBLESHOOTING.md
+paper-writing-assistant/QUICK_COMMANDS.txt
+paper-writing-assistant/.ipynb_checkpoints/
+arxiv-paper-agent/backend/TEST_*.md
+arxiv-paper-agent/backend/SCORER_*.md
+
+# Test coverage
+coverage/
+.coverage
+htmlcov/
+*.cover
+
+# Build artifacts
+paper-writing-assistant/frontend/build/
+arxiv-paper-agent/frontend/build/
+
+# Data directories with user data
+arxiv-paper-agent/data/
+paper-writing-assistant/data/
+
+# Backup directories
+src_backup_*/
+*_backup_*/
+
+# OS files
+Thumbs.db
+.DS_Store
+*.swp
+
+# Claude Code artifacts
+.claude/
+
+# Git backup
+.git.backup/

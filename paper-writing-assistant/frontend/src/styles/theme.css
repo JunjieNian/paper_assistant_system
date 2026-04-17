@@ -1,0 +1,170 @@
+/* src/styles/theme.css */
+/* 设计令牌（Design Tokens） + 轻量 Reset */
+:root {
+  /* 字体 */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+               Roboto, Helvetica, Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+
+  /* 颜色（明亮主题） */
+  --bg:           #f8fafc;
+  --surface:      #ffffff;
+  --text:         #0f172a;
+  --muted:        #64748b;
+  --border:       #e2e8f0;
+  --accent:       #3b82f6;
+  --accent-600:   #2563eb;
+  --accent-700:   #1d4ed8;
+  --success:      #16a34a;
+  --warning:      #f59e0b;
+  --danger:       #ef4444;
+
+  /* 圆角/阴影/描边 */
+  --radius:       12px;
+  --radius-sm:    10px;
+  --shadow-sm:    0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:    0 6px 20px rgba(0,0,0,.06);
+  --ring:         0 0 0 2px rgba(59,130,246,.25);
+
+  /* 布局与排版 */
+  --container:    1100px;
+  --space:        24px;
+  --space-sm:     12px;
+  --line-height:  1.6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* 暗色主题（系统或手动 data-theme="dark"） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:       #0b1220;
+    --surface:  #0f172a;
+    --text:     #e2e8f0;
+    --muted:    #94a3b8;
+    --border:   #1f2937;
+    --accent:   #60a5fa;
+    --accent-600:#3b82f6;
+    --accent-700:#2563eb;
+    --shadow-md: 0 6px 20px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg:       #0b1220;
+  --surface:  #0f172a;
+  --text:     #e2e8f0;
+  --muted:    #94a3b8;
+  --border:   #1f2937;
+  --accent:   #60a5fa;
+  --accent-600:#3b82f6;
+  --accent-700:#2563eb;
+}
+
+/* 基础 Reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: var(--line-height);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局容器与卡片 */
+.container { max-width: var(--container); margin: 0 auto; padding: var(--space); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* 顶栏与分割线 */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; padding: 14px var(--space); }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-700));
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+/* 统一按钮 */
+.btn {
+  appearance: none; outline: none; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  padding: 10px 14px; border-radius: 10px; cursor: pointer;
+  transition: .2s ease; font-weight: 500; font-size: 14px;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn:focus-visible { box-shadow: var(--ring); outline: none; }
+.btn-primary {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  background: linear-gradient(180deg, var(--accent), var(--accent-600));
+  color: white;
+}
+.btn-ghost { background: transparent; border-color: transparent; }
+.btn-danger { border-color: color-mix(in oklab, var(--danger) 40%, var(--border)); color: var(--danger); }
+
+/* 分段选择（时间窗等） */
+.segmented {
+  display:inline-flex; background: color-mix(in oklab, var(--surface) 70%, var(--bg));
+  border:1px solid var(--border); border-radius: 12px; padding: 4px;
+}
+.segmented button {
+  border: none; background: transparent; color: var(--muted);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+  transition: all 0.2s ease;
+}
+.segmented button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* 统计徽章 */
+.stat { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius: 999px; font-weight:600; border:1px solid var(--border); background: var(--surface); font-size: 13px; }
+.badge.accent { border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); color: var(--accent-700); }
+
+/* 表单 */
+.input {
+  width: 100%; border:1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; background: var(--surface); color: var(--text);
+  transition: box-shadow 0.2s ease;
+}
+.input:focus { box-shadow: var(--ring); outline: none; }
+
+/* 进度条 */
+.progress { position: relative; height: 8px; background: color-mix(in oklab, var(--surface) 70%, var(--bg)); border-radius: 999px; overflow: hidden; border:1px solid var(--border); }
+.progress-bar { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+
+/* 行数裁切（摘要等） */
+.line-clamp-2, .line-clamp-3, .line-clamp-4 {
+  display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
+}
+.line-clamp-2 { -webkit-line-clamp: 2; }
+.line-clamp-3 { -webkit-line-clamp: 3; }
+.line-clamp-4 { -webkit-line-clamp: 4; }
+
+/* 小网格与列表 */
+.grid { display:grid; gap: var(--space); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (max-width: 940px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* 页脚 */
+.footer { padding: 24px var(--space); border-top:1px solid var(--border); color: var(--muted); text-align:center; font-size: 14px; }
+
+/* 主题切换开关（小太阳/月亮图标） */
+.theme-toggle {
+  width:42px; height:32px; border-radius: 999px; display:grid; place-items:center; border:1px solid var(--border);
+  background: var(--surface); cursor: pointer; transition: all 0.2s ease; font-size: 18px;
+}
+.theme-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+}
